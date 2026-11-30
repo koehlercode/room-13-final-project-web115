@@ -107,3 +107,49 @@ flowchart TD
 The project will be developed collaboratively using Git branches and pull requests. Each team member will contribute code and content, review their partner's work, and test the completed application.
 
 The finished project will be published using GitHub Pages.
+
+## How to Play
+
+1. Open Room 13 in a web browser.
+2. Click Continue Inside to enter the hotel.
+3. Explore the lobby and hallway to discover clues and collect items.
+4. Investigate Room 13 and inspect the door.
+5. Enter a four-digit code to solve the puzzle.
+6. Complete the puzzle before the 60-second countdown expires.
+7. Make a final decision to determine your ending.
+
+### Game Controls
+
+- **Choice Buttons:** Navigate between story scenes.
+- **Submit Answer:** Submit the puzzle code.
+- **Save Game:** Save current game progress using JSON and localStorage.
+- **Load Game:** Restore previously saved progress.
+- **Restart Game:** Return to the beginning of the story.
+
+### Possible Endings
+
+- Ending 1: Escape
+- Ending 2: Trapped Forever
+- Ending 3: Discover the Truth
+
+## Development Progress
+
+### Person 1 - Christian Pizarro
+
+- [x] HTML structure
+- [x] Story scene data
+- [x] Branching story navigation
+- [x] Three distinct endings
+- [x] Two JavaScript classes
+- [x] Conditional logic and loops
+- [x] Button event listeners
+- [x] Text-input puzzle
+- [x] Regular expression validation
+- [x] JSON save/load functionality
+- [x] Countdown timer using setInterval()
+- [x] Try/catch error handling
+- [x] Individual gameplay testing
+- [x] Gameplay documentation
+- [ ] Final human-written narrative review
+- [ ] Peer code review
+- [ ] Team integration and final testing
