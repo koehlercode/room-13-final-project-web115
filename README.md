@@ -1,3 +1,4 @@
+
 # Final Project: Room 13
 
 ## Team Members and Roles
@@ -71,28 +72,27 @@ The flowchart below represents the planned branching structure of Room 13, inclu
 
 ```mermaid
 flowchart TD
-    A[Hotel Arrival] --> B{Choose Where to Explore}
+    A[Hotel Arrival] --> B{Choose Where to Explore}
 
-    B --> C[Explore Lobby and Find Clue]
-    B --> D[Explore Hallway and Find Key]
+    B --> C[Explore Lobby and Find Clue]
+    B --> D[Explore Hallway and Find Key]
 
-    C --> E[Investigate Room 13]
-    D --> E
+    C --> E[Investigate Room 13]
+    D --> E
 
-    E --> M[Inspect Room 13 Door]
-    M --> F{Solve the Puzzle?}
+    E --> M[Inspect Room 13 Door]
+    M --> F{Solve the Puzzle?}
 
-    F -->|Correct| G[Unlock Secret Room]
-    F -->|Incorrect| H[Trigger Hotel's Trap]
+    F -->|Correct| G[Unlock Secret Room]
+    F -->|Incorrect| H[Trigger Hotel's Trap]
 
-    G --> I{Final Decision}
-    H --> I
+    G --> I{Final Decision}
+    H --> I
 
-    I --> J[Ending 1: Escape]
-    I --> K[Ending 2: Trapped Forever]
-    I --> L[Ending 3: Discover the Truth]
+    I --> J[Ending 1: Escape]
+    I --> K[Ending 2: Trapped Forever]
+    I --> L[Ending 3: Discover the Truth]
 ```
-
 
 ## Project Technologies
 
@@ -131,25 +131,3 @@ The finished project will be published using GitHub Pages.
 - Ending 1: Escape
 - Ending 2: Trapped Forever
 - Ending 3: Discover the Truth
-
-## Development Progress
-
-### Person 1 - Christian Pizarro
-
-- [x] HTML structure
-- [x] Story scene data
-- [x] Branching story navigation
-- [x] Three distinct endings
-- [x] Two JavaScript classes
-- [x] Conditional logic and loops
-- [x] Button event listeners
-- [x] Text-input puzzle
-- [x] Regular expression validation
-- [x] JSON save/load functionality
-- [x] Countdown timer using setInterval()
-- [x] Try/catch error handling
-- [x] Individual gameplay testing
-- [x] Gameplay documentation
-- [ ] Final human-written narrative review
-- [ ] Peer code review
-- [ ] Team integration and final testing
