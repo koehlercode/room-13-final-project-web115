@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Room 13</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <h1 id="game-title">Room 13</h1>
+        <p>An Interactive Mystery Adventure</p>
+    </header>
+
+    <main id="game-container">
+
+        <!-- Player Status -->
+        <section id="player-status">
+
+            <p id="health-display">Health: 100</p>
+
+            <p id="timer-display">Time: --</p>
+
+        </section>
+
+        <!-- Story Section -->
+        <section id="story-container">
+
+            <h2 id="scene-title">Hotel Arrival</h2>
+
+            <img
+                id="story-image"
+                alt="Current hotel scene"
+                hidden
+            >
+
+            <p id="story-text-1">
+                Welcome to Room 13.
+            </p>
+
+            <p id="story-text-2">
+                Explore the hotel and uncover its secrets.
+            </p>
+
+            <p id="story-text-3">
+                Choose carefully. Your decisions determine your fate.
+            </p>
+
+            <p id="image-tooltip" hidden></p>
+
+        </section>
+
+        <!-- Player Choices -->
+        <section id="choice-container">
+
+            <button id="choice1" type="button">
+                Explore the Lobby
+            </button>
+
+            <button id="choice2" type="button">
+                Explore the Hallway
+            </button>
+
+            <button id="choice3" type="button" hidden>
+                Continue
+            </button>
+
+        </section>
+
+        <!-- Puzzle Section -->
+        <section id="puzzle-container" hidden>
+
+            <h2>Room 13 Puzzle</h2>
+
+            <label for="puzzle-input">
+                Enter the code to unlock the door:
+            </label>
+
+            <input
+                type="text"
+                id="puzzle-input"
+                placeholder="Enter code"
+                autocomplete="off"
+            >
+
+            <button id="puzzle-submit" type="button">
+                Submit Answer
+            </button>
+
+            <p id="puzzle-feedback" aria-live="polite"></p>
+
+        </section>
+
+        <!-- Inventory Section -->
+        <section id="inventory-container">
+
+            <h2>Inventory</h2>
+
+            <ul id="inventory-list"></ul>
+
+        </section>
+
+        <!-- Story Log -->
+        <section id="log-container">
+
+            <h2>Story Log</h2>
+
+            <ul id="story-log"></ul>
+
+        </section>
+
+        <!-- Game Controls -->
+        <section id="game-controls">
+
+            <button id="save-button" type="button">
+                Save Game
+            </button>
+
+            <button id="load-button" type="button">
+                Load Game
+            </button>
+
+            <button id="restart-button" type="button">
+                Restart Game
+            </button>
+
+            <p id="game-message" aria-live="polite"></p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Room 13 | WEB-115 Final Project</p>
+        <p>Christian Pizarro and Stefany Koehler</p>
+    </footer>
+
+</body>
+
+</html>

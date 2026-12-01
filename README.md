@@ -1,3 +1,4 @@
+
 # Final Project: Room 13
 
 ## Team Members and Roles
@@ -71,28 +72,27 @@ The flowchart below represents the planned branching structure of Room 13, inclu
 
 ```mermaid
 flowchart TD
-    A[Hotel Arrival] --> B{Choose Where to Explore}
+    A[Hotel Arrival] --> B{Choose Where to Explore}
 
-    B --> C[Explore Lobby and Find Clue]
-    B --> D[Explore Hallway and Find Key]
+    B --> C[Explore Lobby and Find Clue]
+    B --> D[Explore Hallway and Find Key]
 
-    C --> E[Investigate Room 13]
-    D --> E
+    C --> E[Investigate Room 13]
+    D --> E
 
-    E --> M[Inspect Room 13 Door]
-    M --> F{Solve the Puzzle?}
+    E --> M[Inspect Room 13 Door]
+    M --> F{Solve the Puzzle?}
 
-    F -->|Correct| G[Unlock Secret Room]
-    F -->|Incorrect| H[Trigger Hotel's Trap]
+    F -->|Correct| G[Unlock Secret Room]
+    F -->|Incorrect| H[Trigger Hotel's Trap]
 
-    G --> I{Final Decision}
-    H --> I
+    G --> I{Final Decision}
+    H --> I
 
-    I --> J[Ending 1: Escape]
-    I --> K[Ending 2: Trapped Forever]
-    I --> L[Ending 3: Discover the Truth]
+    I --> J[Ending 1: Escape]
+    I --> K[Ending 2: Trapped Forever]
+    I --> L[Ending 3: Discover the Truth]
 ```
-
 
 ## Project Technologies
 
@@ -107,3 +107,27 @@ flowchart TD
 The project will be developed collaboratively using Git branches and pull requests. Each team member will contribute code and content, review their partner's work, and test the completed application.
 
 The finished project will be published using GitHub Pages.
+
+## How to Play
+
+1. Open Room 13 in a web browser.
+2. Click Continue Inside to enter the hotel.
+3. Explore the lobby and hallway to discover clues and collect items.
+4. Investigate Room 13 and inspect the door.
+5. Enter a four-digit code to solve the puzzle.
+6. Complete the puzzle before the 60-second countdown expires.
+7. Make a final decision to determine your ending.
+
+### Game Controls
+
+- **Choice Buttons:** Navigate between story scenes.
+- **Submit Answer:** Submit the puzzle code.
+- **Save Game:** Save current game progress using JSON and localStorage.
+- **Load Game:** Restore previously saved progress.
+- **Restart Game:** Return to the beginning of the story.
+
+### Possible Endings
+
+- Ending 1: Escape
+- Ending 2: Trapped Forever
+- Ending 3: Discover the Truth
