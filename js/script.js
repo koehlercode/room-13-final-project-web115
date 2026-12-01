@@ -32,6 +32,41 @@ class GameState {
 let game = new GameState();
 let countdownInterval = null;
 
+
+// Image and tooltip elements
+const storyImage = document.getElementById("story-image");
+const imageTooltip = document.getElementById("image-tooltip");
+
+// Change the story image
+function changeStoryImage(filename, hint) {
+
+    if (!filename) {
+        storyImage.hidden = true;
+        imageTooltip.hidden = true;
+        return;
+    }
+
+    storyImage.src = "images/" + filename;
+    storyImage.hidden = false;
+    storyImage.dataset.hint = hint;
+}
+
+// Show hint when mouse moves over the image
+storyImage.addEventListener("mouseover", function () {
+
+    imageTooltip.textContent = storyImage.dataset.hint;
+    imageTooltip.hidden = false;
+
+});
+
+// Hide hint when mouse moves away
+storyImage.addEventListener("mouseout", function () {
+
+    imageTooltip.hidden = true;
+
+});
+
+
 // Story scene data
 const scenes = {
 
@@ -205,6 +240,28 @@ function displayScene(sceneName, restoring = false) {
     }
 
     game.currentScene = sceneName;
+
+
+// Display the appropriate image for each scene
+if (sceneName === "hallway") {
+
+    changeStoryImage(
+        "Room13Key.png",
+        "A small hotel key left behind in the hallway."
+    );
+
+} else if (sceneName === "door" || sceneName === "puzzle") {
+
+    changeStoryImage(
+        "SecretDoorLock.png",
+        "The secret door requires a four-digit combination."
+    );
+
+} else {
+
+    changeStoryImage("", "");
+
+}
 
     // Record story history
     if (!restoring) {

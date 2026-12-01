@@ -1,0 +1,299 @@
+```css
+/* ==============================
+   ROOM 13 - GENERAL PAGE STYLES
+   ============================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    background-color: #171311;
+    color: #e6dccb;
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.6;
+}
+
+header {
+    text-align: center;
+    padding: 30px 20px;
+    border-bottom: 2px solid #7c5638;
+}
+
+#game-title {
+    color: #c6a56b;
+    font-size: 3rem;
+    letter-spacing: 4px;
+    margin-bottom: 5px;
+}
+
+header p {
+    color: #b6a18a;
+    font-style: italic;
+}
+
+
+/* ==============================
+   GAME CONTAINER
+   ============================== */
+
+#game-container {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 25px;
+    background-color: #241c19;
+    border: 1px solid #72543c;
+    border-radius: 10px;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.5);
+}
+
+
+/* ==============================
+   PLAYER STATUS
+   ============================== */
+
+#player-status {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px 15px;
+    background-color: #352720;
+    border: 1px solid #806143;
+    border-radius: 6px;
+}
+
+#player-status p {
+    margin: 5px;
+    color: #d4b783;
+    font-weight: bold;
+}
+
+
+/* ==============================
+   STORY SECTION
+   ============================== */
+
+#story-container {
+    margin-top: 25px;
+    padding: 20px;
+}
+
+#scene-title {
+    color: #c6a56b;
+    font-size: 1.8rem;
+    border-bottom: 1px solid #72543c;
+    padding-bottom: 10px;
+}
+
+#story-container p {
+    color: #e6dccb;
+    font-size: 1.1rem;
+    margin: 15px 0;
+}
+
+
+/* ==============================
+   STORY IMAGE
+   ============================== */
+
+#story-image {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    max-height: 450px;
+    height: auto;
+    object-fit: contain;
+    margin: 20px auto;
+    border: 2px solid #72543c;
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.6);
+}
+
+
+/* ==============================
+   BUTTONS
+   ============================== */
+
+button {
+    background-color: #63352f;
+    color: #f1e4cf;
+    border: 1px solid #c6a56b;
+    padding: 12px 20px;
+    margin: 8px 5px;
+    font-family: inherit;
+    font-size: 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+button:hover {
+    background-color: #a16b47;
+    color: #ffffff;
+}
+
+button:focus-visible {
+    outline: 3px solid #e0bd78;
+    outline-offset: 3px;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* ==============================
+   CHOICE CONTAINER
+   ============================== */
+
+#choice-container {
+    text-align: center;
+    margin: 20px 0;
+}
+
+
+/* ==============================
+   PUZZLE SECTION
+   ============================== */
+
+#puzzle-container {
+    margin: 20px 0;
+    padding: 20px;
+    background-color: #352720;
+    border: 1px solid #72543c;
+    border-radius: 6px;
+}
+
+#puzzle-container h2 {
+    color: #c6a56b;
+}
+
+#puzzle-input {
+    display: block;
+    width: 100%;
+    max-width: 350px;
+    padding: 12px;
+    margin: 15px 0;
+    background-color: #171311;
+    color: #e6dccb;
+    border: 1px solid #806143;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+#puzzle-input:focus {
+    outline: 2px solid #c6a56b;
+}
+
+#puzzle-feedback {
+    color: #c6a56b;
+}
+
+
+/* ==============================
+   INVENTORY AND STORY LOG
+   ============================== */
+
+#inventory-container,
+#log-container {
+    margin-top: 25px;
+    padding: 20px;
+    background-color: #352720;
+    border: 1px solid #72543c;
+    border-radius: 6px;
+}
+
+#inventory-container h2,
+#log-container h2 {
+    color: #c6a56b;
+    border-bottom: 1px solid #72543c;
+    padding-bottom: 8px;
+}
+
+#inventory-list,
+#story-log {
+    padding-left: 25px;
+}
+
+#inventory-list li,
+#story-log li {
+    margin: 10px 0;
+    color: #e6dccb;
+}
+
+
+/* ==============================
+   GAME CONTROLS
+   ============================== */
+
+#game-controls {
+    margin-top: 25px;
+    text-align: center;
+    padding: 20px;
+    border-top: 1px solid #72543c;
+}
+
+#game-message {
+    color: #c6a56b;
+    font-style: italic;
+}
+
+
+/* ==============================
+   FOOTER
+   ============================== */
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #9b8773;
+    font-size: 0.9rem;
+}
+
+
+/* ==============================
+   HIDDEN ELEMENTS
+   ============================== */
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* ==============================
+   SMALL SCREENS
+   ============================== */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 10px;
+    }
+
+    #game-container {
+        padding: 15px;
+    }
+
+    #game-title {
+        font-size: 2rem;
+    }
+
+    #player-status {
+        flex-direction: column;
+    }
+
+    button {
+        width: 100%;
+        margin: 8px 0;
+    }
+
+    #story-container {
+        padding: 10px;
+    }
+}
+```
