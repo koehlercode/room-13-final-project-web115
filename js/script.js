@@ -136,7 +136,7 @@ const scenes = {
     door: new StoryScene(
         "Inspect the Door",
         [
-            "The door has an electronic keypad.",
+            "The door has a combination lock.",
             "A four-digit code is required.",
             "You must solve the puzzle to continue."
         ],
