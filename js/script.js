@@ -148,7 +148,6 @@ const scenes = {
     puzzle: new StoryScene(
         "Solve the Puzzle",
         [
-            "The keypad lights up.",
             "You have one opportunity to enter the code.",
             "Choose your answer carefully."
         ],
