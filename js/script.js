@@ -19,6 +19,7 @@ class GameState {
         this.health = 100;
         this.history = [];
         this.puzzleSolved = false;
+        this.timeRemaining = 60;
     }
 
     addItem(item) {
@@ -29,9 +30,9 @@ class GameState {
 }
 
 let game = new GameState();
+let countdownInterval = null;
 
 // Story scene data
-// Placeholder narrative for team review
 const scenes = {
 
     arrival: new StoryScene(
@@ -135,7 +136,7 @@ const scenes = {
         "Hotel Trap",
         [
             "The hotel suddenly goes dark.",
-            "The incorrect code has triggered a trap.",
+            "You failed to unlock the door, triggering a trap.",
             "You must decide what to do next."
         ],
         [
@@ -189,7 +190,7 @@ const scenes = {
 };
 
 // Display the current story scene
-function displayScene(sceneName) {
+function displayScene(sceneName, restoring = false) {
 
     const scene = scenes[sceneName];
 
@@ -197,10 +198,20 @@ function displayScene(sceneName) {
         return;
     }
 
-    game.currentScene = sceneName;
-    game.history.push(scene.title);
+    // Prevent access to the truth ending
+    // unless the puzzle was solved
+    if (sceneName === "truth" && !game.puzzleSolved) {
+        return;
+    }
 
-    // Collect items
+    game.currentScene = sceneName;
+
+    // Record story history
+    if (!restoring) {
+        game.history.push(scene.title);
+    }
+
+    // Collect inventory items
     if (sceneName === "lobby") {
         game.addItem("Note: 1313");
     }
@@ -209,15 +220,29 @@ function displayScene(sceneName) {
         game.addItem("Hotel Key");
     }
 
-    // Update story text
-    document.getElementById("scene-title").textContent =
-        scene.title;
+    // Update scene title
+    document.getElementById("scene-title")
+        .textContent = scene.title;
 
+    // Update story paragraphs
     for (let i = 0; i < 3; i++) {
+
         document.getElementById(
             "story-text-" + (i + 1)
         ).textContent = scene.paragraphs[i] || "";
+
     }
+
+    // Determine which choices are available
+    const availableChoices = scene.choices.filter(choice => {
+
+        if (choice.next === "truth") {
+            return game.puzzleSolved;
+        }
+
+        return true;
+
+    });
 
     // Update navigation buttons
     for (let i = 0; i < 3; i++) {
@@ -226,27 +251,38 @@ function displayScene(sceneName) {
             "choice" + (i + 1)
         );
 
-        const choice = scene.choices[i];
+        const choice = availableChoices[i];
 
         if (choice) {
+
             button.textContent = choice.text;
             button.hidden = false;
             button.dataset.next = choice.next;
+
         } else {
+
             button.hidden = true;
             delete button.dataset.next;
+
         }
     }
 
     // Show puzzle only during the puzzle scene
     document.getElementById("puzzle-container").hidden =
         sceneName !== "puzzle";
-        // Control the puzzle countdown
-if (sceneName === "puzzle") {
-    startCountdown();
-} else {
-    stopCountdown();
-}
+
+    // Control the countdown timer
+    if (sceneName === "puzzle") {
+
+        startCountdown(
+            restoring ? game.timeRemaining : 60
+        );
+
+    } else {
+
+        stopCountdown();
+
+    }
 }
 
 // Navigation button event listeners
@@ -260,6 +296,7 @@ for (let i = 1; i <= 3; i++) {
             if (nextScene) {
                 displayScene(nextScene);
             }
+
         });
 }
 
@@ -267,53 +304,82 @@ for (let i = 1; i <= 3; i++) {
 document.getElementById("puzzle-submit")
     .addEventListener("click", function () {
 
+        // Only accept answers during the puzzle
+        if (game.currentScene !== "puzzle") {
+            return;
+        }
+
         const answer = document
             .getElementById("puzzle-input")
             .value.trim();
 
+        // Regular expression: exactly four digits
         const codePattern = /^\d{4}$/;
 
         if (!codePattern.test(answer)) {
 
-            document.getElementById(
-                "puzzle-feedback"
-            ).textContent =
+            document.getElementById("puzzle-feedback")
+                .textContent =
                 "Please enter exactly four digits.";
 
             return;
         }
 
-        if (answer === "1313") {
-            game.puzzleSolved = true;
-            displayScene("secret");
-        } else {
-            game.puzzleSolved = false;
-            displayScene("trap");
-        }
-
+        // Clear puzzle input and feedback
         document.getElementById("puzzle-input").value = "";
-        document.getElementById("puzzle-feedback").textContent = "";
+
+        document.getElementById("puzzle-feedback")
+            .textContent = "";
+
+        // Correct and incorrect answer conditions
+        if (answer === "1313") {
+
+            game.puzzleSolved = true;
+
+            displayScene("secret");
+
+        } else {
+
+            game.puzzleSolved = false;
+
+            displayScene("trap");
+
+        }
     });
 
 // Restart game
 document.getElementById("restart-button")
     .addEventListener("click", function () {
 
+        stopCountdown();
+
         game = new GameState();
 
-        document.getElementById("puzzle-input").value = "";
-        document.getElementById("puzzle-feedback").textContent = "";
+        document.getElementById("puzzle-input")
+            .value = "";
+
+        document.getElementById("puzzle-feedback")
+            .textContent = "";
+
+        document.getElementById("game-message")
+            .textContent = "";
 
         displayScene("arrival");
+
     });
+
 // Save game using JSON.stringify()
 document.getElementById("save-button")
     .addEventListener("click", function () {
 
         try {
+
             const savedGame = JSON.stringify(game);
 
-            localStorage.setItem("room13Save", savedGame);
+            localStorage.setItem(
+                "room13Save",
+                savedGame
+            );
 
             document.getElementById("game-message")
                 .textContent = "Game saved successfully!";
@@ -324,6 +390,7 @@ document.getElementById("save-button")
                 .textContent = "Unable to save game.";
 
             console.error(error);
+
         }
     });
 
@@ -332,31 +399,66 @@ document.getElementById("load-button")
     .addEventListener("click", function () {
 
         try {
+
             const savedGame =
                 localStorage.getItem("room13Save");
 
             if (!savedGame) {
+
                 document.getElementById("game-message")
                     .textContent = "No saved game found.";
 
                 return;
+
             }
 
             const savedData = JSON.parse(savedGame);
 
-            if (!Object.hasOwn(scenes, savedData.currentScene)) {
+            // Validate saved scene
+            if (
+                !savedData ||
+                !Object.hasOwn(scenes, savedData.currentScene)
+            ) {
+
                 throw new Error("Invalid saved scene.");
+
             }
 
+            // Validate saved ending
+            if (
+                savedData.currentScene === "truth" &&
+                savedData.puzzleSolved !== true
+            ) {
+
+                throw new Error("Invalid ending state.");
+
+            }
+
+            // Validate saved inventory and history
+            if (
+                !Array.isArray(savedData.inventory) ||
+                !Array.isArray(savedData.history)
+            ) {
+
+                throw new Error("Invalid saved game data.");
+
+            }
+
+            stopCountdown();
+
+            // Restore game state and class methods
             game = Object.assign(
                 new GameState(),
                 savedData
             );
 
-            displayScene(game.currentScene);
+            document.getElementById("puzzle-input")
+                .value = "";
 
-            // Prevent duplicate history entry when loading
-            game.history.pop();
+            document.getElementById("puzzle-feedback")
+                .textContent = "";
+
+            displayScene(game.currentScene, true);
 
             document.getElementById("game-message")
                 .textContent = "Game loaded successfully!";
@@ -367,41 +469,51 @@ document.getElementById("load-button")
                 .textContent = "Unable to load game.";
 
             console.error(error);
-        }
-    });// Countdown timer
-let countdownInterval = null;
-let timeRemaining = 60;
 
-// Update the visible timer
+        }
+    });
+
+// Update visible timer
 function updateTimerDisplay() {
+
     document.getElementById("timer-display")
-        .textContent = "Time: " + timeRemaining + " seconds";
+        .textContent =
+        "Time: " + game.timeRemaining + " seconds";
+
 }
 
-// Stop the countdown
+// Stop countdown
 function stopCountdown() {
+
     clearInterval(countdownInterval);
+
     countdownInterval = null;
 
     document.getElementById("timer-display")
         .textContent = "Time: --";
+
 }
 
-// Start the countdown
-function startCountdown() {
+// Start countdown using setInterval()
+function startCountdown(seconds = 60) {
+
     stopCountdown();
 
-    timeRemaining = 60;
+    game.timeRemaining =
+        Number.isInteger(seconds) &&
+        seconds > 0 &&
+        seconds <= 60 ? seconds : 60;
 
     updateTimerDisplay();
 
     countdownInterval = setInterval(function () {
 
-        timeRemaining--;
+        game.timeRemaining--;
 
         updateTimerDisplay();
 
-        if (timeRemaining <= 0) {
+        // Handle countdown expiration
+        if (game.timeRemaining <= 0) {
 
             stopCountdown();
 
@@ -411,9 +523,12 @@ function startCountdown() {
 
             document.getElementById("game-message")
                 .textContent = "Time expired!";
+
         }
 
     }, 1000);
+
 }
+
 // Initialize game
 displayScene("arrival");
