@@ -1,4 +1,3 @@
-
 // Room 13 - WEB-115 Final Project
 // Person 1: Story Engine and Game Logic
 
@@ -16,7 +15,7 @@ class GameState {
     constructor() {
         this.currentScene = "arrival";
         this.inventory = [];
-        this.health = 100;
+        this.fear = 0;
         this.history = [];
         this.puzzleSolved = false;
         this.timeRemaining = 60;
@@ -29,6 +28,14 @@ class GameState {
     }
 }
 
+// Class 3: Inventory Item
+class InventoryItem {
+    constructor(name, description) {
+        this.name = name;
+        this.description = description;
+    }
+}
+
 let game = new GameState();
 let countdownInterval = null;
 
@@ -36,6 +43,100 @@ let countdownInterval = null;
 // Image and tooltip elements
 const storyImage = document.getElementById("story-image");
 const imageTooltip = document.getElementById("image-tooltip");
+
+// Additional HTML element references
+const inventoryList = document.getElementById("inventory-list");
+const storyLog = document.getElementById("story-log");
+const fearValue = document.getElementById("fear-value");
+const fearMeter = document.getElementById("fear-meter");
+const fearMeterFill = document.getElementById("fear-meter-fill");
+
+// Play sound effects
+function playSound(filename) {
+    const sound = new Audio("sounds/" + filename);
+
+    sound.play().catch(function (error) {
+        console.log("Sound could not play:", error);
+    });
+}
+
+// Update the visible inventory
+function updateInventory() {
+
+    inventoryList.innerHTML = "";
+
+    for (let i = 0; i < game.inventory.length; i++) {
+
+        const item = new InventoryItem(
+            game.inventory[i],
+            "An item discovered inside the hotel."
+        );
+
+        const listItem = document.createElement("li");
+
+        listItem.textContent = item.name;
+        listItem.title = item.description;
+
+        inventoryList.appendChild(listItem);
+    }
+}
+
+// Add entries to the story log
+function addStoryLog(message) {
+
+    const entry = document.createElement("p");
+
+    entry.textContent = message;
+
+    storyLog.appendChild(entry);
+}
+
+// Update the visible fear display
+function updateFearDisplay() {
+
+    fearValue.textContent = game.fear;
+
+    fearMeterFill.style.width = game.fear + "%";
+
+    fearMeter.setAttribute("aria-valuenow", game.fear);
+
+    // Change meter color based on fear level
+    if (game.fear < 30) {
+
+        fearMeterFill.className = "fear-calm";
+
+    } else if (game.fear < 60) {
+
+        fearMeterFill.className = "fear-uneasy";
+
+    } else if (game.fear < 85) {
+
+        fearMeterFill.className = "fear-frightened";
+
+    } else {
+
+        fearMeterFill.className = "fear-terrified";
+
+    }
+
+}
+
+// Cookie implementation
+function setVisitCookie() {
+
+    document.cookie =
+        "room13Visited=true; max-age=2592000; path=/";
+
+}
+
+// Check whether the player has visited before
+function checkVisitCookie() {
+
+    return document.cookie.split("; ").some(
+        cookie => cookie === "room13Visited=true"
+    );
+
+}
 
 // Change the story image
 function changeStoryImage(filename, hint) {
@@ -242,7 +343,15 @@ function displayScene(sceneName, restoring = false) {
 
 
 // Display the appropriate image for each scene
-if (sceneName === "hallway") {
+if (sceneName === "arrival") {
+
+    // Temporary default image
+    changeStoryImage(
+        "Room13Key.png",
+        "A mysterious hotel key."
+    );
+
+} else if (sceneName === "hallway") {
 
     changeStoryImage(
         "Room13Key.png",
@@ -264,16 +373,60 @@ if (sceneName === "hallway") {
 
     // Record story history
     if (!restoring) {
-        game.history.push(scene.title);
+
+    // Increase fear when discovering important story moments
+    // Only increase fear the first time a scene is visited
+    if (!game.history.includes(scene.title)) {
+
+        if (sceneName === "arrival") {
+            game.fear = Math.min(100, game.fear + 15);
+        }
+
+        if (sceneName === "door") {
+            game.fear = Math.min(100, game.fear + 15);
+        }
+
     }
+
+    game.history.push(scene.title);
+
+    // Add scene to visible story log
+    addStoryLog(scene.title);
+}
 
     // Collect inventory items
     if (sceneName === "lobby") {
         game.addItem("Note: 1313");
+
+        // Play hotel bell when entering lobby
+        if (!restoring) {
+            playSound("532751__iwanplays__hotel-bell.wav");
+        }
     }
 
     if (sceneName === "hallway") {
         game.addItem("Hotel Key");
+    }
+
+    // Update visible inventory and fear
+    updateInventory();
+    updateFearDisplay();
+
+    // Delayed story event
+    if (sceneName === "arrival" && !restoring) {
+
+        setTimeout(function () {
+
+            if (game.currentScene === "arrival") {
+
+                document.getElementById("game-message")
+                    .textContent =
+                    "A distant bell echoes from inside the hotel.";
+
+            }
+
+        }, 6000);
+
     }
 
     // Update scene title
@@ -392,11 +545,19 @@ document.getElementById("puzzle-submit")
 
             game.puzzleSolved = true;
 
+            // Play open door sound
+            playSound("321086__benjaminnelan__open-door-1.wav");
+
             displayScene("secret");
 
         } else {
 
             game.puzzleSolved = false;
+
+            // Increase fear after incorrect answer
+            game.fear = Math.min(100, game.fear + 25);
+
+            updateFearDisplay();
 
             displayScene("trap");
 
@@ -419,6 +580,13 @@ document.getElementById("restart-button")
 
         document.getElementById("game-message")
             .textContent = "";
+
+        // Clear inventory and story log
+        inventoryList.innerHTML = "";
+        storyLog.innerHTML = "";
+
+        // Reset fear display
+        updateFearDisplay();
 
         displayScene("arrival");
 
@@ -514,6 +682,17 @@ document.getElementById("load-button")
             document.getElementById("puzzle-feedback")
                 .textContent = "";
 
+            // Restore visible inventory and story log
+            updateInventory();
+
+            storyLog.innerHTML = "";
+
+            for (let i = 0; i < game.history.length; i++) {
+                addStoryLog(game.history[i]);
+            }
+
+            updateFearDisplay();
+
             displayScene(game.currentScene, true);
 
             document.getElementById("game-message")
@@ -575,6 +754,11 @@ function startCountdown(seconds = 60) {
 
             game.puzzleSolved = false;
 
+            // Increase fear when time runs out
+            game.fear = Math.min(100, game.fear + 20);
+
+            updateFearDisplay();
+
             displayScene("trap");
 
             document.getElementById("game-message")
@@ -586,5 +770,55 @@ function startCountdown(seconds = 60) {
 
 }
 
+// Keyboard event handling
+document.addEventListener("keydown", function (event) {
+
+    // Press Enter to submit the puzzle
+    if (
+        event.key === "Enter" &&
+        game.currentScene === "puzzle"
+    ) {
+
+        document.getElementById("puzzle-submit").click();
+
+    }
+
+    // Press Escape to hide the image hint
+    if (event.key === "Escape") {
+
+        imageTooltip.hidden = true;
+
+    }
+
+});
+
+// Document click event listener
+document.addEventListener("click", function (event) {
+
+    // Show image hint when the image is clicked
+    if (event.target === storyImage && !storyImage.hidden) {
+
+        imageTooltip.textContent = storyImage.dataset.hint;
+
+        imageTooltip.hidden = false;
+
+    }
+
+});
+
 // Initialize game
+
+// Check and set visitor cookie
+const returningVisitor = checkVisitCookie();
+
+setVisitCookie();
+
 displayScene("arrival");
+
+// Welcome returning visitors
+if (returningVisitor) {
+
+    document.getElementById("game-message")
+        .textContent = "Welcome back to Room 13.";
+
+}

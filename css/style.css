@@ -1,4 +1,3 @@
-```css
 /* ==============================
    ROOM 13 - GENERAL PAGE STYLES
    ============================== */
@@ -69,6 +68,53 @@ header p {
     margin: 5px;
     color: #d4b783;
     font-weight: bold;
+}
+
+/* ==============================
+   FEAR METER
+   ============================== */
+
+#fear-meter-container {
+    flex: 1;
+    max-width: 350px;
+}
+
+#fear-display {
+    margin: 5px;
+    font-weight: bold;
+}
+
+#fear-meter {
+    width: 100%;
+    height: 14px;
+    margin: 8px 5px;
+    background-color: #171311;
+    border: 1px solid #806143;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#fear-meter-fill {
+    width: 0%;
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.5s ease, background-color 0.5s ease;
+}
+
+.fear-calm {
+    background-color: #65a77a;
+}
+
+.fear-uneasy {
+    background-color: #d6a044;
+}
+
+.fear-frightened {
+    background-color: #d36b45;
+}
+
+.fear-terrified {
+    background-color: #a83232;
 }
 
 
@@ -215,15 +261,20 @@ button:disabled {
     padding-bottom: 8px;
 }
 
-#inventory-list,
-#story-log {
+#inventory-list {
     padding-left: 25px;
 }
 
-#inventory-list li,
-#story-log li {
+#inventory-list li {
     margin: 10px 0;
     color: #e6dccb;
+}
+
+#story-log p {
+    margin: 10px 0;
+    color: #e6dccb;
+    border-bottom: 1px solid #72543c;
+    padding-bottom: 8px;
 }
 
 
@@ -296,4 +347,3 @@ footer {
         padding: 10px;
     }
 }
-```
