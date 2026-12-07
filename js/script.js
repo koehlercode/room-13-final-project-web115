@@ -368,10 +368,10 @@ function displayScene(sceneName, restoring = false) {
 // Display the appropriate image for each scene
 if (sceneName === "arrival") {
 
-    // Temporary default image
+    // Hotel image
     changeStoryImage(
-        "Room13Key.png",
-        "A mysterious hotel key."
+        "HotelArrival.png",
+        "A mysterious hotel."
     );
 
 } else if (sceneName === "hallway") {
